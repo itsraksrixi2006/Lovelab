@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CupidLink 💞</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffccd5, #ffe6f2);
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #ff3366;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            max-width: 500px;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff3366;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #cc0052;
+        }
+
+        .share-section {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CupidLink 💞</h1>
+<p>Create and share your love story ❤️</p>
+
+<div id="formSection" class="card">
+    <input type="text" id="boy" placeholder="Your Name">
+    <input type="text" id="girl" placeholder="Partner's Name">
+    <textarea id="message" placeholder="Write your love message..."></textarea>
+    <button onclick="generateLink()">Generate Love Link 💕</button>
+</div>
+
+<div id="storySection" style="display:none;" class="card"></div>
+
+<div id="shareSection" style="display:none;" class="share-section">
+    <button onclick="shareWhatsApp()">WhatsApp</button>
+    <button onclick="shareTwitter()">Twitter</button>
+    <button onclick="shareTelegram()">Telegram</button>
+    <button onclick="copyLink()">Copy Link</button>
+</div>
+
+<script>
+function generateLink() {
+    const boy = document.getElementById("boy").value;
+    const girl = document.getElementById("girl").value;
+    const message = document.getElementById("message").value;
+
+    const url = window.location.origin + window.location.pathname +
+        "?boy=" + encodeURIComponent(boy) +
+        "&girl=" + encodeURIComponent(girl) +
+        "&msg=" + encodeURIComponent(message);
+
+    window.location.href = url;
+}
+
+function loadFromURL() {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("boy")) {
+        const boy = params.get("boy");
+        const girl = params.get("girl");
+        const msg = params.get("msg");
+
+        document.getElementById("formSection").style.display = "none";
+
+        const story = document.getElementById("storySection");
+        story.style.display = "block";
+        story.innerHTML = `
+            <h2>${boy} ❤️ ${girl}</h2>
+            <p>${msg}</p>
+        `;
+
+        document.getElementById("shareSection").style.display = "block";
+    }
+}
+
+function shareWhatsApp() {
+    const url = "https://wa.me/?text=" +
+        encodeURIComponent("Look at our love story ❤️ " + window.location.href);
+    window.open(url, "_blank");
+}
+
+function shareTwitter() {
+    const url = "https://twitter.com/intent/tweet?text=" +
+        encodeURIComponent("Our Love Story ❤️ " + window.location.href);
+    window.open(url, "_blank");
+}
+
+function shareTelegram() {
+    const url = "https://t.me/share/url?url=" +
+        encodeURIComponent(window.location.href) +
+        "&text=" + encodeURIComponent("Our Love Story ❤️");
+    window.open(url, "_blank");
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Link copied! Send it to your love 💕");
+}
+
+loadFromURL();
+</script>
+
+</body>
+</html>
